@@ -3,191 +3,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mauricio León - Ingeniero Mecatrónico</title>
+    <title>Mauricio León | Ingeniería Mecatrónica</title>
+    <meta name="description" content="Portafolio de Mauricio León: ingeniería mecatrónica aplicada al automovilismo, la robótica y los sistemas de control.">
+    <meta name="theme-color" content="#c6cecf">
+
+    <!-- Vista previa al compartir el enlace -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:url" content="https://mleonp1801.github.io/">
+    <meta property="og:title" content="Mauricio León | Ingeniería Mecatrónica">
+    <meta property="og:description" content="Ingeniería mecatrónica aplicada al automovilismo, la robótica y los sistemas de control.">
+
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+    <!-- Aplica el tema antes de pintar la página, para evitar un destello -->
+    <script>
+        (function () {
+            var tema;
+            try { tema = localStorage.getItem('theme'); } catch (e) {}
+            if (!tema) tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = tema;
+
+            // Movimiento: respeta el sistema, salvo que el visitante elija otra cosa
+            var mov;
+            try { mov = localStorage.getItem('motion'); } catch (e) {}
+            if (!mov) mov = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+            document.documentElement.dataset.motion = mov;
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&family=Source+Sans+3:wght@400;600&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Header / Navegación -->
+    <!--
+        ESPACIOS POR COMPLETAR
+        Todo lo que lleva <span class="todo"> es provisional. Para encontrarlos, busca "todo" en este archivo.
+        Al poner el texto real, quita también ese span.
+    -->
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
     <header class="header">
-        <nav class="nav">
-            <div class="nav-logo">
-                <h2>Mauricio León</h2>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#sobre-mi">Sobre Mí</a></li>
+        <nav class="nav wrap" aria-label="Principal">
+            <a class="brand" href="#inicio">Mauricio León</a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+            <ul class="menu" id="menu">
                 <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#trayectoria">Trayectoria</a></li>
                 <li><a href="#habilidades">Habilidades</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
-            <!-- AGREGAR ESTE BOTÓN -->
-            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-                🌙
+            <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar a tema oscuro">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+                </svg>
             </button>
         </nav>
     </header>
 
-    <!-- Sección Hero / Inicio -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <h1>Mauricio León</h1>
-            <h2>Ingeniero Mecatrónico</h2>
-            <p>Apasionado por el automovilismo, la robótica y la innovación tecnológica</p>
-            <a href="#proyectos" class="btn">Ver Mis Proyectos</a>
-        </div>
-    </section>
-
-    <!-- Sección Sobre Mí -->
-    <section id="sobre-mi" class="about">
-        <div class="container">
-            <h2 class="section-title">Sobre Mí</h2>
-            <div class="about-content">
-                <p>
-                    Soy estudiante de últimos ciclos de Ingeniería Mecatrónica con una fuerte pasión 
-                    por la intersección entre la mecánica, la electrónica y la programación. Mi interés 
-                    se centra en el automovilismo de competición, la robótica autónoma y el desarrollo 
-                    de sistemas mecatrónicos innovadores.
-                </p>
-                <p>
-                    Busco constantemente desafíos que me permitan aplicar mis conocimientos en 
-                    proyectos reales, desde el diseño CAD hasta la implementación de sistemas 
-                    de control embebidos.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sección Proyectos -->
-    <section id="proyectos" class="projects">
-        <div class="container">
-            <h2 class="section-title">Mis Proyectos</h2>
-            <div class="projects-grid">
-                <!-- Proyecto 1 -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/images/proyecto1.jpg" alt="Proyecto 1" onerror="this.style.display='none'">
+    <main id="contenido">
+        <!-- Portada: el modelo 3D está en js/car.js -->
+        <section class="hero" id="inicio">
+            <div class="stage" id="stage">
+                <h1>Mauricio León</h1>
+                <canvas id="car" role="img" aria-label="Modelo 3D de un monoplaza que se despieza al bajar por la página"></canvas>
+                <p class="claim">Mecánica, electrónica y control en una sola máquina</p>
+                <div class="labels" id="labels" aria-hidden="true"></div>
+                <div class="hero-foot wrap">
+                    <div class="intro">
+                        <p class="role">Ingeniería Mecatrónica, PUCP</p>
+                        <p>Me interesa lo que pasa entre el diseño mecánico, la electrónica y el control, sobre todo cuando termina en la pista.</p>
                     </div>
-                    <div class="project-content">
-                        <h3>Nombre del Proyecto 1</h3>
-                        <p>Descripción breve del proyecto y sus objetivos principales.</p>
-                        <div class="project-tech">
-                            <span>C++</span>
-                            <span>SolidWorks</span>
-                            <span>ROS</span>
+                    <div class="actions">
+                        <button class="ghost" id="explodeBtn" type="button">Ver despiece</button>
+                        <button class="ghost" id="motionBtn" type="button">Activar movimiento</button>
+                        <a class="btn" href="#proyectos">Ver proyectos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyectos -->
+        <section class="projects" id="proyectos">
+            <div class="wrap"><h2>Proyectos</h2></div>
+
+            <article class="panel panel-1">
+                <div class="panel-text">
+                    <h3><span class="todo">Nombre del proyecto principal</span></h3>
+                    <p class="meta"><span class="todo">Equipo o curso, tu rol, año</span></p>
+                    <dl class="case">
+                        <div><dt>Problema</dt><dd><span class="todo">Qué había que resolver y con qué límites.</span></dd></div>
+                        <div><dt>Mi aporte</dt><dd><span class="todo">Qué hiciste tú: diseño, cálculo, código o pruebas.</span></dd></div>
+                        <div><dt>Resultado</dt><dd><span class="todo">Qué se logró, con un dato medible si lo hay.</span></dd></div>
+                    </dl>
+                    <p class="tools"><span class="todo">Herramientas usadas</span></p>
+                </div>
+                <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto1.jpg" alt="Qué se ve"> -->
+                <div class="panel-media"><span>Foto, render o plano</span></div>
+            </article>
+
+            <article class="panel panel-2">
+                <div class="panel-text">
+                    <h3><span class="todo">Nombre del segundo proyecto</span></h3>
+                    <p class="meta"><span class="todo">Equipo o curso, tu rol, año</span></p>
+                    <dl class="case">
+                        <div><dt>Problema</dt><dd><span class="todo">Qué había que resolver y con qué límites.</span></dd></div>
+                        <div><dt>Mi aporte</dt><dd><span class="todo">Qué hiciste tú: diseño, cálculo, código o pruebas.</span></dd></div>
+                        <div><dt>Resultado</dt><dd><span class="todo">Qué se logró, con un dato medible si lo hay.</span></dd></div>
+                    </dl>
+                    <p class="tools"><span class="todo">Herramientas usadas</span></p>
+                </div>
+                <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto2.jpg" alt="Qué se ve"> -->
+                <div class="panel-media"><span>Foto, render o plano</span></div>
+            </article>
+
+            <article class="panel panel-3">
+                <div class="panel-text">
+                    <h3><span class="todo">Nombre del tercer proyecto</span></h3>
+                    <p class="meta"><span class="todo">Equipo o curso, tu rol, año</span></p>
+                    <dl class="case">
+                        <div><dt>Problema</dt><dd><span class="todo">Qué había que resolver y con qué límites.</span></dd></div>
+                        <div><dt>Mi aporte</dt><dd><span class="todo">Qué hiciste tú: diseño, cálculo, código o pruebas.</span></dd></div>
+                        <div><dt>Resultado</dt><dd><span class="todo">Qué se logró, con un dato medible si lo hay.</span></dd></div>
+                    </dl>
+                    <p class="tools"><span class="todo">Herramientas usadas</span></p>
+                </div>
+                <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto3.jpg" alt="Qué se ve"> -->
+                <div class="panel-media"><span>Foto, render o plano</span></div>
+            </article>
+        </section>
+
+        <!-- Simulación de vuelta: ver js/lap.js -->
+        <section class="sim">
+            <div class="wrap">
+                <div class="sim-head">
+                    <h2>Una vuelta, calculada en vivo</h2>
+                    <p>Cambia la adherencia y mira cómo se mueven las frenadas, en verde. La velocidad sale de un modelo de masa puntual y de la curvatura de este circuito ficticio.</p>
+                </div>
+                <figure class="lap" id="lap">
+                    <svg class="track" id="track" viewBox="0 0 600 350" role="img" aria-label="Circuito ficticio con las zonas de frenada marcadas en verde"></svg>
+
+                    <dl class="readout">
+                        <div><dt>Velocidad</dt><dd><span id="outV">0</span> <small>km/h</small></dd></div>
+                        <div><dt>Aceleración lateral</dt><dd><span id="outG">0,0</span> <small>g</small></dd></div>
+                        <div><dt>Tiempo de vuelta</dt><dd><span id="outT">0,00</span> <small>s</small></dd></div>
+                    </dl>
+
+                    <svg class="trace" id="trace" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+                    <div class="controls">
+                        <button class="play" id="play" type="button">Pausar</button>
+                        <label for="grip">Adherencia <output id="outMu" for="grip">1,4</output></label>
+                        <input id="grip" type="range" min="0.6" max="2" step="0.1" value="1.4">
+                    </div>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Trayectoria -->
+        <section class="section alt" id="trayectoria">
+            <div class="wrap split">
+                <div>
+                    <h2>Trayectoria</h2>
+                    <p><span class="todo">Tu situación actual y qué buscas: prácticas, empleo o investigación.</span></p>
+                    <!-- Cuando exista el archivo: <a class="btn" href="assets/cv-mauricio-leon.pdf">Descargar CV</a> -->
+                    <p><span class="todo">Botón para descargar tu CV</span></p>
+                </div>
+                <ol class="timeline">
+                    <li>
+                        <p class="when"><span class="todo">Fechas</span></p>
+                        <div>
+                            <h3><span class="todo">Puesto o equipo</span></h3>
+                            <p><span class="todo">Organización, de qué te encargabas y qué lograste.</span></p>
                         </div>
-                        <a href="https://github.com/tu-usuario/proyecto1" class="project-link" target="_blank">
-                            Ver en GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Proyecto 2 -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/images/proyecto2.jpg" alt="Proyecto 2" onerror="this.style.display='none'">
-                    </div>
-                    <div class="project-content">
-                        <h3>Nombre del Proyecto 2</h3>
-                        <p>Descripción breve del proyecto y sus objetivos principales.</p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Arduino</span>
-                            <span>CAD</span>
+                    </li>
+                    <li>
+                        <p class="when"><span class="todo">Fechas</span></p>
+                        <div>
+                            <h3>Ingeniería Mecatrónica</h3>
+                            <p>Pontificia Universidad Católica del Perú (PUCP)</p>
+                            <p><span class="todo">Grado o ciclo actual, tesis y reconocimientos.</span></p>
                         </div>
-                        <a href="https://github.com/tu-usuario/proyecto2" class="project-link" target="_blank">
-                            Ver en GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Proyecto 3 -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/images/proyecto3.jpg" alt="Proyecto 3" onerror="this.style.display='none'">
-                    </div>
-                    <div class="project-content">
-                        <h3>Nombre del Proyecto 3</h3>
-                        <p>Descripción breve del proyecto y sus objetivos principales.</p>
-                        <div class="project-tech">
-                            <span>MATLAB</span>
-                            <span>Simulink</span>
-                            <span>Control Systems</span>
-                        </div>
-                        <a href="https://github.com/tu-usuario/proyecto3" class="project-link" target="_blank">
-                            Ver en GitHub
-                        </a>
-                    </div>
-                </div>
+                    </li>
+                </ol>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Sección Habilidades -->
-    <section id="habilidades" class="skills">
-        <div class="container">
-            <h2 class="section-title">Habilidades Técnicas</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Programación</h3>
-                    <div class="skill-items">
-                        <span>C++</span>
-                        <span>Python</span>
-                        <span>MATLAB</span>
-                        <span>ROS</span>
+        <!-- Habilidades: vienen de la versión anterior del portafolio -->
+        <section class="section" id="habilidades">
+            <div class="wrap">
+                <h2>Habilidades</h2>
+                <dl class="skills">
+                    <div>
+                        <dt>Programación</dt>
+                        <dd>C++, Python, MATLAB, ROS</dd>
+                        <dd><span class="todo">En qué proyecto lo usaste</span></dd>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Diseño CAD</h3>
-                    <div class="skill-items">
-                        <span>SolidWorks</span>
-                        <span>AutoCAD</span>
-                        <span>Fusion 360</span>
+                    <div>
+                        <dt>Diseño CAD</dt>
+                        <dd>SolidWorks, AutoCAD, Fusion 360</dd>
+                        <dd><span class="todo">En qué proyecto lo usaste</span></dd>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Prototipado</h3>
-                    <div class="skill-items">
-                        <span>Arduino</span>
-                        <span>Raspberry Pi</span>
-                        <span>Impresión 3D</span>
+                    <div>
+                        <dt>Prototipado</dt>
+                        <dd>Arduino, Raspberry Pi, impresión 3D</dd>
+                        <dd><span class="todo">En qué proyecto lo usaste</span></dd>
                     </div>
-                </div>
+                </dl>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Sección Contacto -->
-    <section id="contacto" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contacto</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>¡Hablemos!</h3>
-                    <p>¿Tienes un proyecto en mente? Me encantaría conversar contigo.</p>
-                    <div class="contact-links">
-                        <a href="mailto:m.leonp@pucp.edu.pe">📧 m.leonp@pucp.edu.pe</a>
-                        <a href="https://www.linkedin.com/in/mauricio-leon-portales-8a784b222" target="_blank">💼 LinkedIn</a>
-                        <a href="https://github.com/MLeonP1801" target="_blank">🐙 GitHub</a>
-                    </div>
-                </div>
-                <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
-                    <input type="text" name="name" placeholder="Tu nombre" required>
-                    <input type="email" name="email" placeholder="Tu email" required>
-                    <textarea name="message" placeholder="Tu mensaje" rows="5" required></textarea>
-                    <button type="submit" class="btn">Enviar Mensaje</button>
-                </form>
+        <!-- Contacto -->
+        <section class="contact" id="contacto">
+            <div class="wrap">
+                <h2>¿Hablamos?</h2>
+                <p>Escríbeme por correo o búscame en LinkedIn.</p>
+                <p class="mail"><a href="mailto:m.leonp@pucp.edu.pe">m.leonp@pucp.edu.pe</a></p>
+                <ul class="social">
+                    <li><a href="https://www.linkedin.com/in/mauricio-leon-portales-8a784b222" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://github.com/MLeonP1801" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Mauricio León. Todos los derechos reservados.</p>
+        <div class="wrap">
+            <p>Mauricio León. Lima, Perú.</p>
         </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/lap.js" defer></script>
+    <script src="js/car.js" type="module"></script>
 </body>
 </html>
-
