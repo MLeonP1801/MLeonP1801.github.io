@@ -29,12 +29,13 @@
             try { mov = localStorage.getItem('motion'); } catch (e) {}
             if (!mov) mov = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
             document.documentElement.dataset.motion = mov;
+            document.documentElement.classList.toggle('touring', mov === 'on');
         })();
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,500..800;1,100..125,600..800&family=Source+Sans+3:wght@400;600&display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,12 +51,17 @@
             <a class="brand" href="#inicio">Mauricio León</a>
             <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
             <ul class="menu" id="menu">
+                <li><a href="#habilidades">Habilidades</a></li>
                 <li><a href="#proyectos">Proyectos</a></li>
                 <li><a href="#trayectoria">Trayectoria</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
-            <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar a tema oscuro">
+            <button class="icon-btn" id="motionBtn" type="button">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M3 7h11M7 12h13M3 17h9"/><path class="slash" d="M4 21 20 3"/>
+                </svg>
+            </button>
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar a tema oscuro">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
                     <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
@@ -65,75 +71,123 @@
     </header>
 
     <main id="contenido">
-        <!-- Portada: el modelo 3D está en js/car.js -->
+        <!-- Portada y recorrido por el auto: ver js/car.js -->
         <section class="hero" id="inicio">
             <div class="stage" id="stage">
                 <h1>Mauricio León</h1>
-                <canvas id="car" role="img" aria-label="Modelo 3D de un monoplaza que se despieza al bajar por la página"></canvas>
-                <p class="claim">Mecánica, electrónica y control en una sola máquina</p>
+                <canvas id="car" role="img" aria-label="Modelo 3D de un monoplaza en la parrilla de salida"></canvas>
                 <div class="labels" id="labels" aria-hidden="true"></div>
-                <div class="hero-foot wrap">
+                <div class="hero-foot wrap" id="intro">
                     <div class="intro">
                         <p class="role">Ingeniería Mecatrónica, PUCP</p>
                         <p>Me interesa lo que pasa entre el diseño mecánico, la electrónica y el control, sobre todo cuando termina en la pista.</p>
                     </div>
                     <div class="actions">
                         <button class="ghost" id="explodeBtn" type="button">Ver despiece</button>
-                        <button class="ghost" id="motionBtn" type="button">Activar movimiento</button>
                         <a class="btn" href="#proyectos">Ver proyectos</a>
                     </div>
+                </div>
+            </div>
+
+            <!-- Cada bloque mueve la cámara a la vista indicada en data-view -->
+            <div class="tour">
+                <div class="beat beat-open" data-view="open">
+                    <div>
+                    <h2>Un auto de carreras es mecatrónica a 100 km/h</h2>
+                    <p>Cada sistema depende de los demás. Así entiendo mi trabajo, y estas son las partes que me tocan.</p>
+                    </div>
+                </div>
+
+                <article class="beat" data-view="mech" id="habilidades">
+                    <div class="card">
+                        <h3>Diseño mecánico</h3>
+                        <p>Del concepto al modelo CAD, y del modelo a una pieza que se puede fabricar.</p>
+                        <dl>
+                            <div><dt>En el auto</dt><dd>Chasis, suspensión y aerodinámica</dd></div>
+                            <div><dt>Herramientas</dt><dd>SolidWorks, Inventor, AutoCAD, Fusion 360, impresión 3D</dd></div>
+                            <div><dt>Dónde lo apliqué</dt><dd><span class="todo">Proyecto donde lo usaste</span></dd></div>
+                        </dl>
+                    </div>
+                </article>
+                <article class="beat" data-view="elec">
+                    <div class="card">
+                        <h3>Electrónica</h3>
+                        <p>Sensores, placas y cableado, para que la máquina pueda medir y responder.</p>
+                        <dl>
+                            <div><dt>En el auto</dt><dd>Unidad de control, batería y sensores</dd></div>
+                            <div><dt>Herramientas</dt><dd>Arduino, Raspberry Pi</dd></div>
+                            <div><dt>Dónde lo apliqué</dt><dd><span class="todo">Proyecto donde lo usaste</span></dd></div>
+                        </dl>
+                    </div>
+                </article>
+                <article class="beat" data-view="ctrl">
+                    <div class="card">
+                        <h3>Programación y control</h3>
+                        <p>El código que decide qué hace la máquina con lo que mide.</p>
+                        <dl>
+                            <div><dt>En el auto</dt><dd>Motor, frenos y volante</dd></div>
+                            <div><dt>Herramientas</dt><dd>C++, Python, MATLAB, ROS</dd></div>
+                            <div><dt>Dónde lo apliqué</dt><dd><span class="todo">Proyecto donde lo usaste</span></dd></div>
+                        </dl>
+                    </div>
+                </article>
+
+                <div class="beat beat-grid" data-view="grid">
+                    <div class="lights" id="lights" data-lit="0" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
                 </div>
             </div>
         </section>
 
         <!-- Proyectos -->
         <section class="projects" id="proyectos">
-            <div class="wrap"><h2>Proyectos</h2></div>
-
-            <article class="panel panel-1">
-                <div class="panel-text">
-                    <h3><span class="todo">Nombre del proyecto principal</span></h3>
-                    <p class="meta"><span class="todo">Equipo o curso, tu rol, año</span></p>
+            <div class="wrap projects-head">
+                <h2>Proyectos en pista</h2>
+                <p>Donde puse a prueba todo lo anterior.</p>
+            </div>
+                <article class="project lead">
+                    <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto1.jpg" alt="Qué se ve"> -->
+                    <div class="shot"><span>Foto, render o plano</span></div>
+                    <header class="strip">
+                        <h3><span class="todo">Nombre del proyecto principal</span></h3>
+                        <p><span class="todo">Equipo o curso, tu rol, año</span></p>
+                    </header>
                     <dl class="case">
                         <div><dt>Problema</dt><dd><span class="todo">Qué había que resolver y con qué límites.</span></dd></div>
                         <div><dt>Mi aporte</dt><dd><span class="todo">Qué hiciste tú: diseño, cálculo, código o pruebas.</span></dd></div>
                         <div><dt>Resultado</dt><dd><span class="todo">Qué se logró, con un dato medible si lo hay.</span></dd></div>
                     </dl>
                     <p class="tools"><span class="todo">Herramientas usadas</span></p>
-                </div>
-                <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto1.jpg" alt="Qué se ve"> -->
-                <div class="panel-media"><span>Foto, render o plano</span></div>
-            </article>
-
-            <article class="panel panel-2">
-                <div class="panel-text">
-                    <h3><span class="todo">Nombre del segundo proyecto</span></h3>
-                    <p class="meta"><span class="todo">Equipo o curso, tu rol, año</span></p>
+                </article>
+            <div class="pair">
+                <article class="project second">
+                    <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto2.jpg" alt="Qué se ve"> -->
+                    <div class="shot"><span>Foto, render o plano</span></div>
+                    <header class="strip">
+                        <h3><span class="todo">Nombre del segundo proyecto</span></h3>
+                        <p><span class="todo">Equipo o curso, tu rol, año</span></p>
+                    </header>
                     <dl class="case">
                         <div><dt>Problema</dt><dd><span class="todo">Qué había que resolver y con qué límites.</span></dd></div>
                         <div><dt>Mi aporte</dt><dd><span class="todo">Qué hiciste tú: diseño, cálculo, código o pruebas.</span></dd></div>
                         <div><dt>Resultado</dt><dd><span class="todo">Qué se logró, con un dato medible si lo hay.</span></dd></div>
                     </dl>
                     <p class="tools"><span class="todo">Herramientas usadas</span></p>
-                </div>
-                <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto2.jpg" alt="Qué se ve"> -->
-                <div class="panel-media"><span>Foto, render o plano</span></div>
-            </article>
-
-            <article class="panel panel-3">
-                <div class="panel-text">
-                    <h3><span class="todo">Nombre del tercer proyecto</span></h3>
-                    <p class="meta"><span class="todo">Equipo o curso, tu rol, año</span></p>
+                </article>
+                <article class="project third">
+                    <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto3.jpg" alt="Qué se ve"> -->
+                    <div class="shot"><span>Foto, render o plano</span></div>
+                    <header class="strip">
+                        <h3><span class="todo">Nombre del tercer proyecto</span></h3>
+                        <p><span class="todo">Equipo o curso, tu rol, año</span></p>
+                    </header>
                     <dl class="case">
                         <div><dt>Problema</dt><dd><span class="todo">Qué había que resolver y con qué límites.</span></dd></div>
                         <div><dt>Mi aporte</dt><dd><span class="todo">Qué hiciste tú: diseño, cálculo, código o pruebas.</span></dd></div>
                         <div><dt>Resultado</dt><dd><span class="todo">Qué se logró, con un dato medible si lo hay.</span></dd></div>
                     </dl>
                     <p class="tools"><span class="todo">Herramientas usadas</span></p>
-                </div>
-                <!-- Cuando tengas la imagen, pon dentro: <img src="assets/images/proyecto3.jpg" alt="Qué se ve"> -->
-                <div class="panel-media"><span>Foto, render o plano</span></div>
-            </article>
+                </article>
+            </div>
         </section>
 
         <!-- Simulación de vuelta: ver js/lap.js -->
@@ -163,68 +217,52 @@
             </div>
         </section>
 
-        <!-- Trayectoria -->
-        <section class="section alt" id="trayectoria">
-            <div class="wrap split">
-                <div>
+        <!-- Trayectoria: la pista se dibuja en js/script.js -->
+        <section class="career" id="trayectoria">
+            <div class="wrap">
+                <div class="career-head">
                     <h2>Trayectoria</h2>
-                    <p><span class="todo">Tu situación actual y qué buscas: prácticas, empleo o investigación.</span></p>
                     <!-- Cuando exista el archivo: <a class="btn" href="assets/cv-mauricio-leon.pdf">Descargar CV</a> -->
-                    <p><span class="todo">Botón para descargar tu CV</span></p>
+                    <div class="career-side">
+                        <p>Inglés B2, alemán A1</p>
+                        <p><span class="todo">Botón para descargar tu CV</span></p>
+                    </div>
                 </div>
-                <ol class="timeline">
-                    <li>
-                        <p class="when"><span class="todo">Fechas</span></p>
-                        <div>
-                            <h3><span class="todo">Puesto o equipo</span></h3>
-                            <p><span class="todo">Organización, de qué te encargabas y qué lograste.</span></p>
-                        </div>
-                    </li>
-                    <li>
-                        <p class="when"><span class="todo">Fechas</span></p>
-                        <div>
+                <div class="course" id="course">
+                    <svg class="course-track" id="courseTrack" aria-hidden="true"></svg>
+                    <ol>
+                        <li>
+                            <p class="when"><span class="todo">Fechas</span></p>
                             <h3>Ingeniería Mecatrónica</h3>
                             <p>Pontificia Universidad Católica del Perú (PUCP)</p>
-                            <p><span class="todo">Grado o ciclo actual, tesis y reconocimientos.</span></p>
-                        </div>
-                    </li>
-                </ol>
+                            <p>Próximo a egresar. <span class="todo">Tesis y reconocimientos.</span></p>
+                        </li>
+                        <li>
+                            <p class="when"><span class="todo">Fechas</span></p>
+                            <h3><span class="todo">Puesto o equipo</span></h3>
+                            <p><span class="todo">Organización, de qué te encargabas y qué lograste.</span></p>
+                        </li>
+                        <li>
+                            <p class="when">Próxima curva</p>
+                            <h3><span class="todo">Qué buscas ahora</span></h3>
+                            <p><span class="todo">Prácticas, empleo o investigación, y en qué área.</span></p>
+                        </li>
+                    </ol>
+                </div>
             </div>
         </section>
 
-        <!-- Habilidades: vienen de la versión anterior del portafolio -->
-        <section class="section" id="habilidades">
-            <div class="wrap">
-                <h2>Habilidades</h2>
-                <dl class="skills">
-                    <div>
-                        <dt>Programación</dt>
-                        <dd>C++, Python, MATLAB, ROS</dd>
-                        <dd><span class="todo">En qué proyecto lo usaste</span></dd>
-                    </div>
-                    <div>
-                        <dt>Diseño CAD</dt>
-                        <dd>SolidWorks, AutoCAD, Fusion 360</dd>
-                        <dd><span class="todo">En qué proyecto lo usaste</span></dd>
-                    </div>
-                    <div>
-                        <dt>Prototipado</dt>
-                        <dd>Arduino, Raspberry Pi, impresión 3D</dd>
-                        <dd><span class="todo">En qué proyecto lo usaste</span></dd>
-                    </div>
-                </dl>
-            </div>
-        </section>
-
-        <!-- Contacto -->
+        <!-- Contacto: pizarra de boxes -->
         <section class="contact" id="contacto">
-            <div class="wrap">
-                <h2>¿Hablamos?</h2>
-                <p>Escríbeme por correo o búscame en LinkedIn.</p>
-                <p class="mail"><a href="mailto:m.leonp@pucp.edu.pe">m.leonp@pucp.edu.pe</a></p>
-                <ul class="social">
-                    <li><a href="https://www.linkedin.com/in/mauricio-leon-portales-8a784b222" target="_blank" rel="noopener">LinkedIn</a></li>
-                    <li><a href="https://github.com/MLeonP1801" target="_blank" rel="noopener">GitHub</a></li>
+            <div class="wrap contact-grid">
+                <div>
+                    <h2>Box, box</h2>
+                    <p>Es lo que se le dice al piloto para que entre a boxes. Aquí es una invitación: si tienes un proyecto o una vacante, conversemos.</p>
+                </div>
+                <ul class="board">
+                    <li><a href="mailto:mleonp1429@gmail.com"><span>Correo</span><b>mleonp1429@gmail.com</b></a></li>
+                    <li><a href="https://www.linkedin.com/in/mauricio-leon-portales-8a784b222" target="_blank" rel="noopener"><span>Perfil</span><b>LinkedIn</b></a></li>
+                    <li><a href="https://github.com/MLeonP1801" target="_blank" rel="noopener"><span>Código</span><b>GitHub</b></a></li>
                 </ul>
             </div>
         </section>
